@@ -1,0 +1,115 @@
+[gd_scene load_steps=8 format=3 uid="uid://c0tf42swn15oy"]
+
+[ext_resource type="PackedScene" uid="uid://b055fxw5hwhit" path="res://objects/sophia.tscn" id="1_uhqny"]
+[ext_resource type="PackedScene" uid="uid://bcl7joooga0sj" path="res://assets/test_level.glb" id="2_6vs76"]
+[ext_resource type="Script" uid="uid://y7pcroivn8as" path="res://src/Physics64/StaticGeometry.cs" id="3_6vs76"]
+[ext_resource type="PackedScene" uid="uid://but22rt7lwafv" path="res://assets/test_cube.glb" id="4_kl8ac"]
+[ext_resource type="Script" uid="uid://d1wy10lib4snr" path="res://src/Physics64/DynamicGeometry.cs" id="5_qifjx"]
+[ext_resource type="PackedScene" uid="uid://k1olkrxcpr5s" path="res://objects/beetle.tscn" id="6_dke22"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dke22"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5686275)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[node name="Level" type="Node3D"]
+
+[node name="Sophia" parent="." instance=ExtResource("1_uhqny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.150253, -8.3757515, -102.42767)
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="test_level" parent="Geometry" node_paths=PackedStringArray("meshInstance") instance=ExtResource("2_6vs76")]
+script = ExtResource("3_6vs76")
+meshInstance = NodePath("TestLevel")
+
+[node name="rotating_patform_2" parent="Geometry" node_paths=PackedStringArray("meshInstance") instance=ExtResource("4_kl8ac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.016838, -13.169821, -104.66568)
+script = ExtResource("5_qifjx")
+meshInstance = NodePath("Cube")
+Velocity = null
+RotationVelocity = Vector3(0, 0, 0.02)
+
+[node name="Cube" parent="Geometry/rotating_patform_2" index="0"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="rotating_patform_3" parent="Geometry" node_paths=PackedStringArray("meshInstance") instance=ExtResource("4_kl8ac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.71286, -13.169821, -104.66568)
+script = ExtResource("5_qifjx")
+meshInstance = NodePath("Cube")
+Traction = false
+Velocity = null
+RotationVelocity = Vector3(0, 0, 0.02)
+
+[node name="Cube" parent="Geometry/rotating_patform_3" index="0"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="rotating_platform" parent="Geometry" node_paths=PackedStringArray("meshInstance") instance=ExtResource("4_kl8ac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.427208, -5.747546, -9.631187)
+script = ExtResource("5_qifjx")
+meshInstance = NodePath("Cube")
+Velocity = null
+RotationVelocity = Vector3(0, 0.05, 0)
+
+[node name="Cube" parent="Geometry/rotating_platform" index="0"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="frictionless_platform" parent="Geometry" node_paths=PackedStringArray("meshInstance") instance=ExtResource("4_kl8ac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.345123, -5.747546, -9.631187)
+script = ExtResource("5_qifjx")
+meshInstance = NodePath("Cube")
+Traction = false
+Velocity = null
+RotationVelocity = Vector3(0, 0.05, 0)
+
+[node name="Cube" parent="Geometry/frictionless_platform" index="0"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="Beetle" parent="." instance=ExtResource("6_dke22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.509127, -85.25389)
+
+[node name="Beetle2" parent="." instance=ExtResource("6_dke22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.51625, -55.497383, -128.64087)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.37940767, 0.9252296, 0, -0.9252296, -0.37940767, 0, 471.52966, -15.8956375)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -173.0
+offset_right = 306.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_dke22")
+text = "Controls:
+WASD / Arrow keys: Move
+Space bar: Jump
+IJKL: Move Camera
+Shift: Moon Jump
+T: View / Hide Object collision shapes"
+
+[editable path="Geometry/test_level"]
+[editable path="Geometry/rotating_patform_2"]
+[editable path="Geometry/rotating_patform_3"]
+[editable path="Geometry/rotating_platform"]
+[editable path="Geometry/frictionless_platform"]

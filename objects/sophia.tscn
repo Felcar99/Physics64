@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://b055fxw5hwhit"]
+
+[ext_resource type="Script" uid="uid://bbsjkvravme5r" path="res://objects/Sophia.cs" id="1_4p032"]
+[ext_resource type="PackedScene" uid="uid://prh35jb6tjtd" path="res://addons/gdquest_sophia/sophia_skin.tscn" id="2_gliko"]
+[ext_resource type="Script" uid="uid://bfn2j8xx5o1rw" path="res://objects/CameraTarget.cs" id="3_rys2l"]
+
+[node name="Sophia" type="Node3D"]
+script = ExtResource("1_4p032")
+CollisionRadius = 50
+CollisionHeight = 160
+
+[node name="SophiaSkin" parent="." instance=ExtResource("2_gliko")]
+
+[node name="CameraTarget" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.94987386, -0.31263337, 0, 0.31263337, 0.94987386, 0, 1.0441879, 0)
+script = ExtResource("3_rys2l")
+
+[node name="Camera3D" type="Camera3D" parent="CameraTarget"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -7)
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7625506, 0)
+billboard = 1

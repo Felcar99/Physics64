@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://k1olkrxcpr5s"]
+
+[ext_resource type="PackedScene" uid="uid://bpjqcswabdtyb" path="res://addons/gdquest_beetle_bot/beetlebot_skin.tscn" id="1_lfedj"]
+[ext_resource type="Script" uid="uid://du0qri8xydkmn" path="res://objects/Beetle.cs" id="1_p4hvr"]
+
+[node name="Beetle" type="Node3D"]
+script = ExtResource("1_p4hvr")
+CollisionRadius = 60
+CollisionHeight = 100
+
+[node name="BeetlebotSkin" parent="." instance=ExtResource("1_lfedj")]
